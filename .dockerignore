@@ -1,0 +1,23 @@
+# Entornos y cache de Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+
+# Secretos y logs (las claves llegan via env_file, no dentro de la imagen)
+.env
+*.log
+
+# Estado runtime (se monta como volumen, no va en la imagen)
+state/
+
+# Git / IDE
+.git/
+.gitignore
+.idea/
+.vscode/
+
+# Docs
+README.md
+TODO.md

@@ -1,0 +1,63 @@
+# ============================================================
+#  Config del bot BASE — solo INFRAESTRUCTURA.
+#  Ningun parametro impone una estrategia: los valores son
+#  arranques NEUTROS, no una receta. Ajustalos para la TUYA.
+# ============================================================
+
+testnet: true          # true = demo (testnet.binancefuture.com); false = dinero REAL
+dry_run: false         # true = no envia ordenes, solo simula
+
+# ------------------------------------------------------------
+#  Riesgo (framework generico, agnostico a la estrategia)
+# ------------------------------------------------------------
+risk_per_trade: 0.01       # % del balance arriesgado por operacion (0.01 = 1%)
+max_margin_fraction: 0.5   # tope de margen total, repartido entre max_positions
+margin_type: ISOLATED      # ISOLATED | CROSSED
+hedge_mode: false          # false = one-way (recomendado)
+
+# ------------------------------------------------------------
+#  Simbolos que evalua tu estrategia (define el TUYO)
+# ------------------------------------------------------------
+symbols:
+  - BTCUSDT
+  - ETHUSDT
+
+# ------------------------------------------------------------
+#  Estrategia
+#  interval/limit/leverage/max_positions los usa el framework.
+#  CUALQUIER otra clave que anadas aqui llega a tu estrategia
+#  en self.cfg.params (no hay parametros predefinidos: los pones tu).
+# ------------------------------------------------------------
+strategy:
+  interval: "1h"        # temporalidad de las velas (elige la tuya)
+  limit: 300            # nº de velas que se descargan por simbolo
+  leverage: 3           # apalancamiento de las operaciones
+  max_positions: 3      # tope de posiciones simultaneas
+  # (los parametros de TU estrategia van aqui debajo)
+
+# ------------------------------------------------------------
+#  Salida de las operaciones
+#  Por defecto, cada operacion lleva SOLO su Stop Loss inicial
+#  (el sl_pct de tu Signal). Decide como gestionar la salida:
+#    a) place_take_profit: true  -> anade un TP fijo (el tp_pct de tu Signal)
+#    b) activa el 'manager' de abajo -> trailing / break-even
+#    c) gestiona las salidas dentro de tu propia estrategia
+# ------------------------------------------------------------
+place_take_profit: false
+
+# Motor de salida OPCIONAL, DESACTIVADO por defecto para no imponer ninguna
+# filosofia de salida. Si lo activas, mueve los stops de las posiciones abiertas.
+# Los parametros finos (trail_r, breakeven_trigger_r, fee_rate...) tienen valores
+# por defecto en src/config.py (ManagerConfig); anadelos aqui solo si los tocas.
+manager:
+  poll_seconds: 15
+  enable_breakeven: false
+  enable_trailing: false
+  max_minutes: 0        # cierre por tiempo (0 = desactivado)
+
+# ------------------------------------------------------------
+#  Estado / medicion / cadencia
+# ------------------------------------------------------------
+state_file: "state/positions.json"
+baseline_file: "state/baseline.txt"
+scan_seconds: 300       # cada cuanto re-escanea el mercado en modo --auto

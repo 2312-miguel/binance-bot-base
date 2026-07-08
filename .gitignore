@@ -1,0 +1,20 @@
+# Secretos
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Logs
+*.log
+
+# Estado runtime de posiciones
+state/
+
+# IDE
+.vscode/
+.idea/
+strategy.md

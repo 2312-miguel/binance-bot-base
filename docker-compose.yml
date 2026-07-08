@@ -1,0 +1,20 @@
+services:
+  bot:
+    build: .
+    image: binance-bot-base
+    container_name: binance-bot-base
+    # Las claves de TESTNET se leen de .env (BINANCE_API_KEY / BINANCE_API_SECRET)
+    env_file:
+      - .env
+    # Montamos config.yaml (editable sin reconstruir) y la carpeta de estado
+    # (para que el Position Manager recuerde las posiciones entre ejecuciones).
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./state:/app/state
+    # Proceso de una sola pasada (abre las operaciones y termina).
+    restart: "no"
+    # Sin comando por defecto:
+    #   docker compose run --rm bot              -> ABRE las operaciones (testnet)
+    #   docker compose run --rm bot --dry-run    -> solo simula
+    #   docker compose run --rm bot --status     -> ver posiciones
+    #   docker compose run --rm bot --close-all  -> cerrar todo
